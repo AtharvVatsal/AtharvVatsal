@@ -240,6 +240,16 @@ I'm interested in the gap between those two things.
 
 ---
 
+## GitHub language breakdown
+
+<div align="center">
+  <a href="https://github.com/anuraghazra/github-readme-stats">
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AtharvVatsal&amp;layout=donut&amp;langs_count=8&amp;card_width=420&amp;theme=transparent&amp;hide_border=true&amp;custom_title=Code%20by%20Language" alt="Most used programming languages across my public GitHub repositories" />
+  </a>
+</div>
+
+---
+
 # How I work
 
 I usually end up following some variation of this:
