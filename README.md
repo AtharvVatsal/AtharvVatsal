@@ -1,416 +1,439 @@
-<div align="center">
+<a href="https://atharvvatsal.com"><img src="assets/viewfinder.svg" width="100%" alt="Atharv Vatsal, seen through a camera viewfinder. An object detector locks onto the name and labels it person, then ml_engineer, then photographer."></a>
 
-# Atharv Vatsal
+I'm Atharv, a final-year Computer Science student at VIT Vellore, specialising in AI and machine learning. I build ML systems for inputs that weren't made for a model: police reports, flood maps, road scenes, a burst of near-identical portraits. I'm also a photographer, which is how I ended up writing software that decides which of my own photos are worth keeping.
 
-### AI/ML · Computer Vision · Data · Systems · Photography
+[atharvvatsal.com](https://atharvvatsal.com) &nbsp;&nbsp; [All repositories](https://github.com/AtharvVatsal?tab=repositories)
 
-**CSE + AI/ML @ VIT Vellore · India**
+## Selected work
 
-[Portfolio](https://atharvvatsal.com) · [GitHub](https://github.com/AtharvVatsal)
+Each project is three frames, read left to right: what goes in, what the model does, what comes out. Anything in amber was produced by a model.
 
-<br>
+<a href="https://github.com/AtharvVatsal/keeper.raw"><img src="assets/strip-keeper.svg" width="100%" alt="keeper.raw on three film frames. A burst of near-identical portraits goes in. The model finds the face, scores focus and checks for blinks. Out come the keepers, flagged K, with the rest rejected."></a>
 
-> **I like building things that make me ask better questions.**
-
-</div>
-
----
-
-## About
-
-I'm a final-year B.Tech Computer Science & Engineering student specializing in **Artificial Intelligence & Machine Learning at VIT Vellore**.
-
-Most of my work sits somewhere between **machine learning, computer vision, data, software engineering, and product design**.
-
-I enjoy the part before the model gets trained and after the demo stops looking impressive:
-
-**What is the actual problem? What does the data look like? What can break? How do we know it works? And what does a real person do with the output?**
-
-I've built projects around NLP, autonomous-driving perception, real-time object detection, quantitative systems, drone path tracking, developer tooling, web applications, and AI-assisted workflows.
-
-And, somewhat unexpectedly, I've spent a significant amount of time behind a camera.
-
-That combination is probably the most accurate description of me.
-
----
-
-## Right now
-
-```text
-studying        →  Computer Science + Artificial Intelligence & Machine Learning
-building        →  AI/ML systems, computer-vision projects, engineering experiments
-learning        →  reliable AI, ML systems, data engineering, systems thinking
-interested in   →  CV · NLP · statistics · mathematics · autonomous systems
-also doing      →  photography · video · web design · visual storytelling
-```
-
-### Things currently occupying my brain
-
-`reliable AI` · `LLM-assisted software engineering` · `computer vision`
-· `simulation` · `autonomous systems` · `data products`
-· `how to make software feel less mechanical`
-
----
-
-# Projects
-
-These are the repositories I'd point you to first.
+**[keeper.raw](https://github.com/AtharvVatsal/keeper.raw)** culls a photo shoot so you don't have to. It groups bursts, finds faces, scores focus, catches blinks, and writes its decisions to XMP sidecars that Lightroom, darktable and Capture One can read. It runs entirely offline. Built in Rust (five crates) with Tauri v2, React and TypeScript, and ONNX Runtime.
 
 <details>
-<summary><strong>🚔 HP Police ReportStream — NLP for real-world reports</strong></summary>
+<summary><b>How it decides</b></summary>
+<br>
 
-An NLP/data-science system built around police-report data.
+- **Bursts** are grouped by timestamp, then by perceptual hash.
+- **Faces** come from YOLOv8-nano, running through ONNX Runtime.
+- **Focus** is scored with the variance of the Laplacian.
+- **Blinks** are caught with the eye aspect ratio from MediaPipe Face Mesh.
+- **You still decide.** <kbd>K</kbd>, <kbd>U</kbd> and <kbd>X</kbd> override any call the model makes, and the loupe view zooms straight to the face.
+- **Next:** aesthetic scoring with a NIMA-style model, and genres beyond portraits: landscapes, concerts, products.
 
-**Stack / methods**
+Every threshold (burst grouping, hash similarity, blink EAR, face confidence) is a setting, not a constant.
 
-`Python` · `DistilBERT` · `spaCy` · `NER` · `Pandas`
+</details>
 
-The interesting part wasn't simply getting a language model to produce an output. It was dealing with messy information and thinking about how extracted information could become useful structured data.
+<a href="https://github.com/AtharvVatsal/PHQReportStream"><img src="assets/strip-reportstream.svg" width="100%" alt="HP Police ReportStream on three film frames. An unstructured police report goes in. The model tags names, places and dates in the free text. Out comes a structured table of records."></a>
 
-This project pushed me toward thinking more seriously about:
+**[HP Police ReportStream](https://github.com/AtharvVatsal/PHQReportStream)** is a desktop tool that turns unstructured police reports into structured records. It's in use with Himachal Pradesh Police. Built with Python, DistilBERT, spaCy and Pandas.
+
+<details>
+<summary><b>What made it hard</b></summary>
+<br>
+
+Getting a language model to produce an output wasn't the interesting part. The reports were: inconsistent formats, details buried in free text, and the question of what a correct extraction even looks like before anyone downstream relies on it.
 
 `data quality → extraction → reliability → downstream use`
 
 </details>
 
-<details>
-<summary><strong>🚗 DriveSense — autonomous-driving perception</strong></summary>
+<a href="https://github.com/AtharvVatsal?tab=repositories&q=adapt"><img src="assets/strip-adapt.svg" width="100%" alt="A.D.A.P.T. on three film frames. A flood map with stranded points goes in. The planner draws a route through every point. When part of the route is blocked, it replans around the obstacle and the drone follows the new path."></a>
 
-A computer-vision project focused on the perception layer of autonomous driving.
-
-**Data**
-
-- BDD100K — ~70K training images
-- BDD100K — ~20K validation images
-- Cityscapes as an additional perception dataset
-
-The question I find more interesting than *"can it detect the object?"* is:
-
-> **What does the rest of the system do with that detection?**
-
-</details>
+**[A.D.A.P.T.](https://github.com/AtharvVatsal?tab=repositories&q=adapt)** is an AI-powered drone system for flood relief, built around adaptive path tracking. It combines computer vision, flood prediction and TSP-based routing, and uses D* Lite to replan when the way ahead is blocked.
 
 <details>
-<summary><strong>📈 LZ-Quant — real-time AI trading engine</strong></summary>
+<summary><b>Spin a quadcopter</b></summary>
+<br>
 
-A quantitative / real-time systems project built around the path from raw data to a decision.
+The project sits where geometry, perception, control and simulation meet, and a small software decision can have a very visible consequence. Below is a generic quad (not the A.D.A.P.T. airframe) that you can drag around.
 
-```text
-data → signal → model → decision → execution
+```stl
+solid quad
+facet normal 0 0 -1 outer loop vertex -28 -20 0 vertex -28 20 0 vertex 28 20 0 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -28 -20 0 vertex 28 20 0 vertex 28 -20 0 endloop endfacet
+facet normal 0 0 1 outer loop vertex -28 -20 14 vertex 28 -20 14 vertex 28 20 14 endloop endfacet
+facet normal 0 0 1 outer loop vertex -28 -20 14 vertex 28 20 14 vertex -28 20 14 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -28 -20 0 vertex 28 -20 0 vertex 28 -20 14 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -28 -20 0 vertex 28 -20 14 vertex -28 -20 14 endloop endfacet
+facet normal 0 1 0 outer loop vertex -28 20 0 vertex -28 20 14 vertex 28 20 14 endloop endfacet
+facet normal 0 1 0 outer loop vertex -28 20 0 vertex 28 20 14 vertex 28 20 0 endloop endfacet
+facet normal -1 0 0 outer loop vertex -28 -20 0 vertex -28 -20 14 vertex -28 20 14 endloop endfacet
+facet normal -1 0 0 outer loop vertex -28 -20 0 vertex -28 20 14 vertex -28 20 0 endloop endfacet
+facet normal 1 0 0 outer loop vertex 28 -20 0 vertex 28 20 0 vertex 28 20 14 endloop endfacet
+facet normal 1 0 0 outer loop vertex 28 -20 0 vertex 28 20 14 vertex 28 -20 14 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -18 -13 14 vertex -18 13 14 vertex 18 13 14 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -18 -13 14 vertex 18 13 14 vertex 18 -13 14 endloop endfacet
+facet normal 0 0 1 outer loop vertex -18 -13 19 vertex 18 -13 19 vertex 18 13 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex -18 -13 19 vertex 18 13 19 vertex -18 13 19 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -18 -13 14 vertex 18 -13 14 vertex 18 -13 19 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -18 -13 14 vertex 18 -13 19 vertex -18 -13 19 endloop endfacet
+facet normal 0 1 0 outer loop vertex -18 13 14 vertex -18 13 19 vertex 18 13 19 endloop endfacet
+facet normal 0 1 0 outer loop vertex -18 13 14 vertex 18 13 19 vertex 18 13 14 endloop endfacet
+facet normal -1 0 0 outer loop vertex -18 -13 14 vertex -18 -13 19 vertex -18 13 19 endloop endfacet
+facet normal -1 0 0 outer loop vertex -18 -13 14 vertex -18 13 19 vertex -18 13 14 endloop endfacet
+facet normal 1 0 0 outer loop vertex 18 -13 14 vertex 18 13 14 vertex 18 13 19 endloop endfacet
+facet normal 1 0 0 outer loop vertex 18 -13 14 vertex 18 13 19 vertex 18 -13 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 23 -9 -10 vertex 23 9 -10 vertex 37 9 -10 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 23 -9 -10 vertex 37 9 -10 vertex 37 -9 -10 endloop endfacet
+facet normal 0 0 1 outer loop vertex 23 -9 2 vertex 37 -9 2 vertex 37 9 2 endloop endfacet
+facet normal 0 0 1 outer loop vertex 23 -9 2 vertex 37 9 2 vertex 23 9 2 endloop endfacet
+facet normal 0 -1 0 outer loop vertex 23 -9 -10 vertex 37 -9 -10 vertex 37 -9 2 endloop endfacet
+facet normal 0 -1 0 outer loop vertex 23 -9 -10 vertex 37 -9 2 vertex 23 -9 2 endloop endfacet
+facet normal 0 1 0 outer loop vertex 23 9 -10 vertex 23 9 2 vertex 37 9 2 endloop endfacet
+facet normal 0 1 0 outer loop vertex 23 9 -10 vertex 37 9 2 vertex 37 9 -10 endloop endfacet
+facet normal -1 0 0 outer loop vertex 23 -9 -10 vertex 23 -9 2 vertex 23 9 2 endloop endfacet
+facet normal -1 0 0 outer loop vertex 23 -9 -10 vertex 23 9 2 vertex 23 9 -10 endloop endfacet
+facet normal 1 0 0 outer loop vertex 37 -9 -10 vertex 37 9 -10 vertex 37 9 2 endloop endfacet
+facet normal 1 0 0 outer loop vertex 37 -9 -10 vertex 37 9 2 vertex 37 -9 2 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 11.7 5.3 4 vertex 5.3 11.7 4 vertex 76 82.4 4 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 11.7 5.3 4 vertex 76 82.4 4 vertex 82.4 76 4 endloop endfacet
+facet normal 0 0 1 outer loop vertex 11.7 5.3 11 vertex 82.4 76 11 vertex 76 82.4 11 endloop endfacet
+facet normal 0 -0 1 outer loop vertex 11.7 5.3 11 vertex 76 82.4 11 vertex 5.3 11.7 11 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex 11.7 5.3 4 vertex 82.4 76 4 vertex 82.4 76 11 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex 11.7 5.3 4 vertex 82.4 76 11 vertex 11.7 5.3 11 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex 5.3 11.7 4 vertex 5.3 11.7 11 vertex 76 82.4 11 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex 5.3 11.7 4 vertex 76 82.4 11 vertex 76 82.4 4 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex 11.7 5.3 4 vertex 11.7 5.3 11 vertex 5.3 11.7 11 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex 11.7 5.3 4 vertex 5.3 11.7 11 vertex 5.3 11.7 4 endloop endfacet
+facet normal 0.707 0.707 0 outer loop vertex 82.4 76 4 vertex 76 82.4 4 vertex 76 82.4 11 endloop endfacet
+facet normal 0.707 0.707 -0 outer loop vertex 82.4 76 4 vertex 76 82.4 11 vertex 82.4 76 11 endloop endfacet
+facet normal 0.866 0.5 0 outer loop vertex 90.2 79.2 3 vertex 84.7 88.7 3 vertex 84.7 88.7 18 endloop endfacet
+facet normal 0.866 0.5 -0 outer loop vertex 90.2 79.2 3 vertex 84.7 88.7 18 vertex 90.2 79.2 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 79.2 3 vertex 84.7 88.7 3 vertex 90.2 79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 79.2 18 vertex 90.2 79.2 18 vertex 84.7 88.7 18 endloop endfacet
+facet normal 0 1 0 outer loop vertex 84.7 88.7 3 vertex 73.7 88.7 3 vertex 73.7 88.7 18 endloop endfacet
+facet normal 0 1 -0 outer loop vertex 84.7 88.7 3 vertex 73.7 88.7 18 vertex 84.7 88.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 79.2 3 vertex 73.7 88.7 3 vertex 84.7 88.7 3 endloop endfacet
+facet normal 0 -0 1 outer loop vertex 79.2 79.2 18 vertex 84.7 88.7 18 vertex 73.7 88.7 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex 73.7 88.7 3 vertex 68.2 79.2 3 vertex 68.2 79.2 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex 73.7 88.7 3 vertex 68.2 79.2 18 vertex 73.7 88.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 79.2 3 vertex 68.2 79.2 3 vertex 73.7 88.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 79.2 18 vertex 73.7 88.7 18 vertex 68.2 79.2 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex 68.2 79.2 3 vertex 73.7 69.7 3 vertex 73.7 69.7 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex 68.2 79.2 3 vertex 73.7 69.7 18 vertex 68.2 79.2 18 endloop endfacet
+facet normal -0 0 -1 outer loop vertex 79.2 79.2 3 vertex 73.7 69.7 3 vertex 68.2 79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 79.2 18 vertex 68.2 79.2 18 vertex 73.7 69.7 18 endloop endfacet
+facet normal -0 -1 0 outer loop vertex 73.7 69.7 3 vertex 84.7 69.7 3 vertex 84.7 69.7 18 endloop endfacet
+facet normal -0 -1 0 outer loop vertex 73.7 69.7 3 vertex 84.7 69.7 18 vertex 73.7 69.7 18 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex 79.2 79.2 3 vertex 84.7 69.7 3 vertex 73.7 69.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 79.2 18 vertex 73.7 69.7 18 vertex 84.7 69.7 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex 84.7 69.7 3 vertex 90.2 79.2 3 vertex 90.2 79.2 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex 84.7 69.7 3 vertex 90.2 79.2 18 vertex 84.7 69.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 79.2 3 vertex 90.2 79.2 3 vertex 84.7 69.7 3 endloop endfacet
+facet normal -0 0 1 outer loop vertex 79.2 79.2 18 vertex 84.7 69.7 18 vertex 90.2 79.2 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 65.9 42.4 19 vertex 59.5 45.3 19 vertex 92.5 116 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 65.9 42.4 19 vertex 92.5 116 19 vertex 98.9 113.1 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex 65.9 42.4 20.6 vertex 98.9 113.1 20.6 vertex 92.5 116 20.6 endloop endfacet
+facet normal 0 -0 1 outer loop vertex 65.9 42.4 20.6 vertex 92.5 116 20.6 vertex 59.5 45.3 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 65.9 42.4 19 vertex 98.9 113.1 19 vertex 98.9 113.1 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 65.9 42.4 19 vertex 98.9 113.1 20.6 vertex 65.9 42.4 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 59.5 45.3 19 vertex 59.5 45.3 20.6 vertex 92.5 116 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 59.5 45.3 19 vertex 92.5 116 20.6 vertex 92.5 116 19 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 65.9 42.4 19 vertex 65.9 42.4 20.6 vertex 59.5 45.3 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 65.9 42.4 19 vertex 59.5 45.3 20.6 vertex 59.5 45.3 19 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex 98.9 113.1 19 vertex 92.5 116 19 vertex 92.5 116 20.6 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex 98.9 113.1 19 vertex 92.5 116 20.6 vertex 98.9 113.1 20.6 endloop endfacet
+facet normal -0 0 -1 outer loop vertex 116 65.9 19 vertex 113.1 59.5 19 vertex 42.4 92.5 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 116 65.9 19 vertex 42.4 92.5 19 vertex 45.3 98.9 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex 116 65.9 20.6 vertex 45.3 98.9 20.6 vertex 42.4 92.5 20.6 endloop endfacet
+facet normal 0 0 1 outer loop vertex 116 65.9 20.6 vertex 42.4 92.5 20.6 vertex 113.1 59.5 20.6 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex 116 65.9 19 vertex 45.3 98.9 19 vertex 45.3 98.9 20.6 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex 116 65.9 19 vertex 45.3 98.9 20.6 vertex 116 65.9 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 113.1 59.5 19 vertex 113.1 59.5 20.6 vertex 42.4 92.5 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 113.1 59.5 19 vertex 42.4 92.5 20.6 vertex 42.4 92.5 19 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 116 65.9 19 vertex 116 65.9 20.6 vertex 113.1 59.5 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 116 65.9 19 vertex 113.1 59.5 20.6 vertex 113.1 59.5 19 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 45.3 98.9 19 vertex 42.4 92.5 19 vertex 42.4 92.5 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 45.3 98.9 19 vertex 42.4 92.5 20.6 vertex 45.3 98.9 20.6 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 62.9 62.9 -16 vertex 62.9 66.9 -16 vertex 66.9 66.9 -16 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 62.9 62.9 -16 vertex 66.9 66.9 -16 vertex 66.9 62.9 -16 endloop endfacet
+facet normal 0 0 1 outer loop vertex 62.9 62.9 0 vertex 66.9 62.9 0 vertex 66.9 66.9 0 endloop endfacet
+facet normal 0 0 1 outer loop vertex 62.9 62.9 0 vertex 66.9 66.9 0 vertex 62.9 66.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex 62.9 62.9 -16 vertex 66.9 62.9 -16 vertex 66.9 62.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex 62.9 62.9 -16 vertex 66.9 62.9 0 vertex 62.9 62.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex 62.9 66.9 -16 vertex 62.9 66.9 0 vertex 66.9 66.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex 62.9 66.9 -16 vertex 66.9 66.9 0 vertex 66.9 66.9 -16 endloop endfacet
+facet normal -1 0 0 outer loop vertex 62.9 62.9 -16 vertex 62.9 62.9 0 vertex 62.9 66.9 0 endloop endfacet
+facet normal -1 0 0 outer loop vertex 62.9 62.9 -16 vertex 62.9 66.9 0 vertex 62.9 66.9 -16 endloop endfacet
+facet normal 1 0 0 outer loop vertex 66.9 62.9 -16 vertex 66.9 66.9 -16 vertex 66.9 66.9 0 endloop endfacet
+facet normal 1 0 0 outer loop vertex 66.9 62.9 -16 vertex 66.9 66.9 0 vertex 66.9 62.9 0 endloop endfacet
+facet normal -0 0 -1 outer loop vertex -5.3 11.7 4 vertex -11.7 5.3 4 vertex -82.4 76 4 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -5.3 11.7 4 vertex -82.4 76 4 vertex -76 82.4 4 endloop endfacet
+facet normal 0 0 1 outer loop vertex -5.3 11.7 11 vertex -76 82.4 11 vertex -82.4 76 11 endloop endfacet
+facet normal 0 0 1 outer loop vertex -5.3 11.7 11 vertex -82.4 76 11 vertex -11.7 5.3 11 endloop endfacet
+facet normal 0.707 0.707 0 outer loop vertex -5.3 11.7 4 vertex -76 82.4 4 vertex -76 82.4 11 endloop endfacet
+facet normal 0.707 0.707 -0 outer loop vertex -5.3 11.7 4 vertex -76 82.4 11 vertex -5.3 11.7 11 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex -11.7 5.3 4 vertex -11.7 5.3 11 vertex -82.4 76 11 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex -11.7 5.3 4 vertex -82.4 76 11 vertex -82.4 76 4 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex -5.3 11.7 4 vertex -5.3 11.7 11 vertex -11.7 5.3 11 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex -5.3 11.7 4 vertex -11.7 5.3 11 vertex -11.7 5.3 4 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex -76 82.4 4 vertex -82.4 76 4 vertex -82.4 76 11 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex -76 82.4 4 vertex -82.4 76 11 vertex -76 82.4 11 endloop endfacet
+facet normal 0.866 0.5 0 outer loop vertex -68.2 79.2 3 vertex -73.7 88.7 3 vertex -73.7 88.7 18 endloop endfacet
+facet normal 0.866 0.5 -0 outer loop vertex -68.2 79.2 3 vertex -73.7 88.7 18 vertex -68.2 79.2 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 79.2 3 vertex -73.7 88.7 3 vertex -68.2 79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 79.2 18 vertex -68.2 79.2 18 vertex -73.7 88.7 18 endloop endfacet
+facet normal 0 1 0 outer loop vertex -73.7 88.7 3 vertex -84.7 88.7 3 vertex -84.7 88.7 18 endloop endfacet
+facet normal 0 1 -0 outer loop vertex -73.7 88.7 3 vertex -84.7 88.7 18 vertex -73.7 88.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 79.2 3 vertex -84.7 88.7 3 vertex -73.7 88.7 3 endloop endfacet
+facet normal 0 -0 1 outer loop vertex -79.2 79.2 18 vertex -73.7 88.7 18 vertex -84.7 88.7 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex -84.7 88.7 3 vertex -90.2 79.2 3 vertex -90.2 79.2 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex -84.7 88.7 3 vertex -90.2 79.2 18 vertex -84.7 88.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 79.2 3 vertex -90.2 79.2 3 vertex -84.7 88.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 79.2 18 vertex -84.7 88.7 18 vertex -90.2 79.2 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex -90.2 79.2 3 vertex -84.7 69.7 3 vertex -84.7 69.7 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex -90.2 79.2 3 vertex -84.7 69.7 18 vertex -90.2 79.2 18 endloop endfacet
+facet normal -0 0 -1 outer loop vertex -79.2 79.2 3 vertex -84.7 69.7 3 vertex -90.2 79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 79.2 18 vertex -90.2 79.2 18 vertex -84.7 69.7 18 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -84.7 69.7 3 vertex -73.7 69.7 3 vertex -73.7 69.7 18 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -84.7 69.7 3 vertex -73.7 69.7 18 vertex -84.7 69.7 18 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex -79.2 79.2 3 vertex -73.7 69.7 3 vertex -84.7 69.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 79.2 18 vertex -84.7 69.7 18 vertex -73.7 69.7 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex -73.7 69.7 3 vertex -68.2 79.2 3 vertex -68.2 79.2 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex -73.7 69.7 3 vertex -68.2 79.2 18 vertex -73.7 69.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 79.2 3 vertex -68.2 79.2 3 vertex -73.7 69.7 3 endloop endfacet
+facet normal -0 0 1 outer loop vertex -79.2 79.2 18 vertex -73.7 69.7 18 vertex -68.2 79.2 18 endloop endfacet
+facet normal -0 0 -1 outer loop vertex -42.4 65.9 19 vertex -45.3 59.5 19 vertex -116 92.5 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -42.4 65.9 19 vertex -116 92.5 19 vertex -113.1 98.9 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex -42.4 65.9 20.6 vertex -113.1 98.9 20.6 vertex -116 92.5 20.6 endloop endfacet
+facet normal 0 0 1 outer loop vertex -42.4 65.9 20.6 vertex -116 92.5 20.6 vertex -45.3 59.5 20.6 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex -42.4 65.9 19 vertex -113.1 98.9 19 vertex -113.1 98.9 20.6 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex -42.4 65.9 19 vertex -113.1 98.9 20.6 vertex -42.4 65.9 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -45.3 59.5 19 vertex -45.3 59.5 20.6 vertex -116 92.5 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -45.3 59.5 19 vertex -116 92.5 20.6 vertex -116 92.5 19 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -42.4 65.9 19 vertex -42.4 65.9 20.6 vertex -45.3 59.5 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -42.4 65.9 19 vertex -45.3 59.5 20.6 vertex -45.3 59.5 19 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -113.1 98.9 19 vertex -116 92.5 19 vertex -116 92.5 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -113.1 98.9 19 vertex -116 92.5 20.6 vertex -113.1 98.9 20.6 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex -65.9 116 19 vertex -59.5 113.1 19 vertex -92.5 42.4 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -65.9 116 19 vertex -92.5 42.4 19 vertex -98.9 45.3 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex -65.9 116 20.6 vertex -98.9 45.3 20.6 vertex -92.5 42.4 20.6 endloop endfacet
+facet normal 0 0 1 outer loop vertex -65.9 116 20.6 vertex -92.5 42.4 20.6 vertex -59.5 113.1 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -65.9 116 19 vertex -98.9 45.3 19 vertex -98.9 45.3 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -65.9 116 19 vertex -98.9 45.3 20.6 vertex -65.9 116 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -59.5 113.1 19 vertex -59.5 113.1 20.6 vertex -92.5 42.4 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -59.5 113.1 19 vertex -92.5 42.4 20.6 vertex -92.5 42.4 19 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex -65.9 116 19 vertex -65.9 116 20.6 vertex -59.5 113.1 20.6 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex -65.9 116 19 vertex -59.5 113.1 20.6 vertex -59.5 113.1 19 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -98.9 45.3 19 vertex -92.5 42.4 19 vertex -92.5 42.4 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -98.9 45.3 19 vertex -92.5 42.4 20.6 vertex -98.9 45.3 20.6 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -66.9 62.9 -16 vertex -66.9 66.9 -16 vertex -62.9 66.9 -16 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -66.9 62.9 -16 vertex -62.9 66.9 -16 vertex -62.9 62.9 -16 endloop endfacet
+facet normal 0 0 1 outer loop vertex -66.9 62.9 0 vertex -62.9 62.9 0 vertex -62.9 66.9 0 endloop endfacet
+facet normal 0 0 1 outer loop vertex -66.9 62.9 0 vertex -62.9 66.9 0 vertex -66.9 66.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -66.9 62.9 -16 vertex -62.9 62.9 -16 vertex -62.9 62.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -66.9 62.9 -16 vertex -62.9 62.9 0 vertex -66.9 62.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex -66.9 66.9 -16 vertex -66.9 66.9 0 vertex -62.9 66.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex -66.9 66.9 -16 vertex -62.9 66.9 0 vertex -62.9 66.9 -16 endloop endfacet
+facet normal -1 0 0 outer loop vertex -66.9 62.9 -16 vertex -66.9 62.9 0 vertex -66.9 66.9 0 endloop endfacet
+facet normal -1 0 0 outer loop vertex -66.9 62.9 -16 vertex -66.9 66.9 0 vertex -66.9 66.9 -16 endloop endfacet
+facet normal 1 0 0 outer loop vertex -62.9 62.9 -16 vertex -62.9 66.9 -16 vertex -62.9 66.9 0 endloop endfacet
+facet normal 1 0 0 outer loop vertex -62.9 62.9 -16 vertex -62.9 66.9 0 vertex -62.9 62.9 0 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex -11.7 -5.3 4 vertex -5.3 -11.7 4 vertex -76 -82.4 4 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -11.7 -5.3 4 vertex -76 -82.4 4 vertex -82.4 -76 4 endloop endfacet
+facet normal 0 0 1 outer loop vertex -11.7 -5.3 11 vertex -82.4 -76 11 vertex -76 -82.4 11 endloop endfacet
+facet normal 0 0 1 outer loop vertex -11.7 -5.3 11 vertex -76 -82.4 11 vertex -5.3 -11.7 11 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex -11.7 -5.3 4 vertex -82.4 -76 4 vertex -82.4 -76 11 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex -11.7 -5.3 4 vertex -82.4 -76 11 vertex -11.7 -5.3 11 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex -5.3 -11.7 4 vertex -5.3 -11.7 11 vertex -76 -82.4 11 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex -5.3 -11.7 4 vertex -76 -82.4 11 vertex -76 -82.4 4 endloop endfacet
+facet normal 0.707 0.707 -0 outer loop vertex -11.7 -5.3 4 vertex -11.7 -5.3 11 vertex -5.3 -11.7 11 endloop endfacet
+facet normal 0.707 0.707 0 outer loop vertex -11.7 -5.3 4 vertex -5.3 -11.7 11 vertex -5.3 -11.7 4 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex -82.4 -76 4 vertex -76 -82.4 4 vertex -76 -82.4 11 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex -82.4 -76 4 vertex -76 -82.4 11 vertex -82.4 -76 11 endloop endfacet
+facet normal 0.866 0.5 0 outer loop vertex -68.2 -79.2 3 vertex -73.7 -69.7 3 vertex -73.7 -69.7 18 endloop endfacet
+facet normal 0.866 0.5 -0 outer loop vertex -68.2 -79.2 3 vertex -73.7 -69.7 18 vertex -68.2 -79.2 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 -79.2 3 vertex -73.7 -69.7 3 vertex -68.2 -79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 -79.2 18 vertex -68.2 -79.2 18 vertex -73.7 -69.7 18 endloop endfacet
+facet normal 0 1 0 outer loop vertex -73.7 -69.7 3 vertex -84.7 -69.7 3 vertex -84.7 -69.7 18 endloop endfacet
+facet normal 0 1 -0 outer loop vertex -73.7 -69.7 3 vertex -84.7 -69.7 18 vertex -73.7 -69.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 -79.2 3 vertex -84.7 -69.7 3 vertex -73.7 -69.7 3 endloop endfacet
+facet normal 0 -0 1 outer loop vertex -79.2 -79.2 18 vertex -73.7 -69.7 18 vertex -84.7 -69.7 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex -84.7 -69.7 3 vertex -90.2 -79.2 3 vertex -90.2 -79.2 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex -84.7 -69.7 3 vertex -90.2 -79.2 18 vertex -84.7 -69.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 -79.2 3 vertex -90.2 -79.2 3 vertex -84.7 -69.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 -79.2 18 vertex -84.7 -69.7 18 vertex -90.2 -79.2 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex -90.2 -79.2 3 vertex -84.7 -88.7 3 vertex -84.7 -88.7 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex -90.2 -79.2 3 vertex -84.7 -88.7 18 vertex -90.2 -79.2 18 endloop endfacet
+facet normal -0 0 -1 outer loop vertex -79.2 -79.2 3 vertex -84.7 -88.7 3 vertex -90.2 -79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 -79.2 18 vertex -90.2 -79.2 18 vertex -84.7 -88.7 18 endloop endfacet
+facet normal -0 -1 0 outer loop vertex -84.7 -88.7 3 vertex -73.7 -88.7 3 vertex -73.7 -88.7 18 endloop endfacet
+facet normal -0 -1 0 outer loop vertex -84.7 -88.7 3 vertex -73.7 -88.7 18 vertex -84.7 -88.7 18 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex -79.2 -79.2 3 vertex -73.7 -88.7 3 vertex -84.7 -88.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex -79.2 -79.2 18 vertex -84.7 -88.7 18 vertex -73.7 -88.7 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex -73.7 -88.7 3 vertex -68.2 -79.2 3 vertex -68.2 -79.2 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex -73.7 -88.7 3 vertex -68.2 -79.2 18 vertex -73.7 -88.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -79.2 -79.2 3 vertex -68.2 -79.2 3 vertex -73.7 -88.7 3 endloop endfacet
+facet normal -0 0 1 outer loop vertex -79.2 -79.2 18 vertex -73.7 -88.7 18 vertex -68.2 -79.2 18 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex -65.9 -42.4 19 vertex -59.5 -45.3 19 vertex -92.5 -116 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -65.9 -42.4 19 vertex -92.5 -116 19 vertex -98.9 -113.1 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex -65.9 -42.4 20.6 vertex -98.9 -113.1 20.6 vertex -92.5 -116 20.6 endloop endfacet
+facet normal 0 0 1 outer loop vertex -65.9 -42.4 20.6 vertex -92.5 -116 20.6 vertex -59.5 -45.3 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -65.9 -42.4 19 vertex -98.9 -113.1 19 vertex -98.9 -113.1 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -65.9 -42.4 19 vertex -98.9 -113.1 20.6 vertex -65.9 -42.4 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -59.5 -45.3 19 vertex -59.5 -45.3 20.6 vertex -92.5 -116 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -59.5 -45.3 19 vertex -92.5 -116 20.6 vertex -92.5 -116 19 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex -65.9 -42.4 19 vertex -65.9 -42.4 20.6 vertex -59.5 -45.3 20.6 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex -65.9 -42.4 19 vertex -59.5 -45.3 20.6 vertex -59.5 -45.3 19 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -98.9 -113.1 19 vertex -92.5 -116 19 vertex -92.5 -116 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -98.9 -113.1 19 vertex -92.5 -116 20.6 vertex -98.9 -113.1 20.6 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -116 -65.9 19 vertex -113.1 -59.5 19 vertex -42.4 -92.5 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -116 -65.9 19 vertex -42.4 -92.5 19 vertex -45.3 -98.9 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex -116 -65.9 20.6 vertex -45.3 -98.9 20.6 vertex -42.4 -92.5 20.6 endloop endfacet
+facet normal -0 0 1 outer loop vertex -116 -65.9 20.6 vertex -42.4 -92.5 20.6 vertex -113.1 -59.5 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -116 -65.9 19 vertex -45.3 -98.9 19 vertex -45.3 -98.9 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex -116 -65.9 19 vertex -45.3 -98.9 20.6 vertex -116 -65.9 20.6 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex -113.1 -59.5 19 vertex -113.1 -59.5 20.6 vertex -42.4 -92.5 20.6 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex -113.1 -59.5 19 vertex -42.4 -92.5 20.6 vertex -42.4 -92.5 19 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -116 -65.9 19 vertex -116 -65.9 20.6 vertex -113.1 -59.5 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex -116 -65.9 19 vertex -113.1 -59.5 20.6 vertex -113.1 -59.5 19 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -45.3 -98.9 19 vertex -42.4 -92.5 19 vertex -42.4 -92.5 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex -45.3 -98.9 19 vertex -42.4 -92.5 20.6 vertex -45.3 -98.9 20.6 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -66.9 -66.9 -16 vertex -66.9 -62.9 -16 vertex -62.9 -62.9 -16 endloop endfacet
+facet normal 0 0 -1 outer loop vertex -66.9 -66.9 -16 vertex -62.9 -62.9 -16 vertex -62.9 -66.9 -16 endloop endfacet
+facet normal 0 0 1 outer loop vertex -66.9 -66.9 0 vertex -62.9 -66.9 0 vertex -62.9 -62.9 0 endloop endfacet
+facet normal 0 0 1 outer loop vertex -66.9 -66.9 0 vertex -62.9 -62.9 0 vertex -66.9 -62.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -66.9 -66.9 -16 vertex -62.9 -66.9 -16 vertex -62.9 -66.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex -66.9 -66.9 -16 vertex -62.9 -66.9 0 vertex -66.9 -66.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex -66.9 -62.9 -16 vertex -66.9 -62.9 0 vertex -62.9 -62.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex -66.9 -62.9 -16 vertex -62.9 -62.9 0 vertex -62.9 -62.9 -16 endloop endfacet
+facet normal -1 0 0 outer loop vertex -66.9 -66.9 -16 vertex -66.9 -66.9 0 vertex -66.9 -62.9 0 endloop endfacet
+facet normal -1 0 0 outer loop vertex -66.9 -66.9 -16 vertex -66.9 -62.9 0 vertex -66.9 -62.9 -16 endloop endfacet
+facet normal 1 0 0 outer loop vertex -62.9 -66.9 -16 vertex -62.9 -62.9 -16 vertex -62.9 -62.9 0 endloop endfacet
+facet normal 1 0 0 outer loop vertex -62.9 -66.9 -16 vertex -62.9 -62.9 0 vertex -62.9 -66.9 0 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 5.3 -11.7 4 vertex 11.7 -5.3 4 vertex 82.4 -76 4 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 5.3 -11.7 4 vertex 82.4 -76 4 vertex 76 -82.4 4 endloop endfacet
+facet normal 0 0 1 outer loop vertex 5.3 -11.7 11 vertex 76 -82.4 11 vertex 82.4 -76 11 endloop endfacet
+facet normal -0 0 1 outer loop vertex 5.3 -11.7 11 vertex 82.4 -76 11 vertex 11.7 -5.3 11 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex 5.3 -11.7 4 vertex 76 -82.4 4 vertex 76 -82.4 11 endloop endfacet
+facet normal -0.707 -0.707 0 outer loop vertex 5.3 -11.7 4 vertex 76 -82.4 11 vertex 5.3 -11.7 11 endloop endfacet
+facet normal 0.707 0.707 -0 outer loop vertex 11.7 -5.3 4 vertex 11.7 -5.3 11 vertex 82.4 -76 11 endloop endfacet
+facet normal 0.707 0.707 0 outer loop vertex 11.7 -5.3 4 vertex 82.4 -76 11 vertex 82.4 -76 4 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex 5.3 -11.7 4 vertex 5.3 -11.7 11 vertex 11.7 -5.3 11 endloop endfacet
+facet normal -0.707 0.707 0 outer loop vertex 5.3 -11.7 4 vertex 11.7 -5.3 11 vertex 11.7 -5.3 4 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex 76 -82.4 4 vertex 82.4 -76 4 vertex 82.4 -76 11 endloop endfacet
+facet normal 0.707 -0.707 0 outer loop vertex 76 -82.4 4 vertex 82.4 -76 11 vertex 76 -82.4 11 endloop endfacet
+facet normal 0.866 0.5 0 outer loop vertex 90.2 -79.2 3 vertex 84.7 -69.7 3 vertex 84.7 -69.7 18 endloop endfacet
+facet normal 0.866 0.5 -0 outer loop vertex 90.2 -79.2 3 vertex 84.7 -69.7 18 vertex 90.2 -79.2 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 -79.2 3 vertex 84.7 -69.7 3 vertex 90.2 -79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 -79.2 18 vertex 90.2 -79.2 18 vertex 84.7 -69.7 18 endloop endfacet
+facet normal 0 1 0 outer loop vertex 84.7 -69.7 3 vertex 73.7 -69.7 3 vertex 73.7 -69.7 18 endloop endfacet
+facet normal 0 1 -0 outer loop vertex 84.7 -69.7 3 vertex 73.7 -69.7 18 vertex 84.7 -69.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 -79.2 3 vertex 73.7 -69.7 3 vertex 84.7 -69.7 3 endloop endfacet
+facet normal 0 -0 1 outer loop vertex 79.2 -79.2 18 vertex 84.7 -69.7 18 vertex 73.7 -69.7 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex 73.7 -69.7 3 vertex 68.2 -79.2 3 vertex 68.2 -79.2 18 endloop endfacet
+facet normal -0.866 0.5 0 outer loop vertex 73.7 -69.7 3 vertex 68.2 -79.2 18 vertex 73.7 -69.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 -79.2 3 vertex 68.2 -79.2 3 vertex 73.7 -69.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 -79.2 18 vertex 73.7 -69.7 18 vertex 68.2 -79.2 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex 68.2 -79.2 3 vertex 73.7 -88.7 3 vertex 73.7 -88.7 18 endloop endfacet
+facet normal -0.866 -0.5 0 outer loop vertex 68.2 -79.2 3 vertex 73.7 -88.7 18 vertex 68.2 -79.2 18 endloop endfacet
+facet normal -0 0 -1 outer loop vertex 79.2 -79.2 3 vertex 73.7 -88.7 3 vertex 68.2 -79.2 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 -79.2 18 vertex 68.2 -79.2 18 vertex 73.7 -88.7 18 endloop endfacet
+facet normal -0 -1 0 outer loop vertex 73.7 -88.7 3 vertex 84.7 -88.7 3 vertex 84.7 -88.7 18 endloop endfacet
+facet normal -0 -1 0 outer loop vertex 73.7 -88.7 3 vertex 84.7 -88.7 18 vertex 73.7 -88.7 18 endloop endfacet
+facet normal 0 -0 -1 outer loop vertex 79.2 -79.2 3 vertex 84.7 -88.7 3 vertex 73.7 -88.7 3 endloop endfacet
+facet normal 0 0 1 outer loop vertex 79.2 -79.2 18 vertex 73.7 -88.7 18 vertex 84.7 -88.7 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex 84.7 -88.7 3 vertex 90.2 -79.2 3 vertex 90.2 -79.2 18 endloop endfacet
+facet normal 0.866 -0.5 0 outer loop vertex 84.7 -88.7 3 vertex 90.2 -79.2 18 vertex 84.7 -88.7 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 79.2 -79.2 3 vertex 90.2 -79.2 3 vertex 84.7 -88.7 3 endloop endfacet
+facet normal -0 0 1 outer loop vertex 79.2 -79.2 18 vertex 84.7 -88.7 18 vertex 90.2 -79.2 18 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 42.4 -65.9 19 vertex 45.3 -59.5 19 vertex 116 -92.5 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 42.4 -65.9 19 vertex 116 -92.5 19 vertex 113.1 -98.9 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex 42.4 -65.9 20.6 vertex 113.1 -98.9 20.6 vertex 116 -92.5 20.6 endloop endfacet
+facet normal -0 0 1 outer loop vertex 42.4 -65.9 20.6 vertex 116 -92.5 20.6 vertex 45.3 -59.5 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 42.4 -65.9 19 vertex 113.1 -98.9 19 vertex 113.1 -98.9 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 42.4 -65.9 19 vertex 113.1 -98.9 20.6 vertex 42.4 -65.9 20.6 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex 45.3 -59.5 19 vertex 45.3 -59.5 20.6 vertex 116 -92.5 20.6 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex 45.3 -59.5 19 vertex 116 -92.5 20.6 vertex 116 -92.5 19 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 42.4 -65.9 19 vertex 42.4 -65.9 20.6 vertex 45.3 -59.5 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 42.4 -65.9 19 vertex 45.3 -59.5 20.6 vertex 45.3 -59.5 19 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 113.1 -98.9 19 vertex 116 -92.5 19 vertex 116 -92.5 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 113.1 -98.9 19 vertex 116 -92.5 20.6 vertex 113.1 -98.9 20.6 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 65.9 -116 19 vertex 59.5 -113.1 19 vertex 92.5 -42.4 19 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 65.9 -116 19 vertex 92.5 -42.4 19 vertex 98.9 -45.3 19 endloop endfacet
+facet normal 0 0 1 outer loop vertex 65.9 -116 20.6 vertex 98.9 -45.3 20.6 vertex 92.5 -42.4 20.6 endloop endfacet
+facet normal 0 -0 1 outer loop vertex 65.9 -116 20.6 vertex 92.5 -42.4 20.6 vertex 59.5 -113.1 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 65.9 -116 19 vertex 98.9 -45.3 19 vertex 98.9 -45.3 20.6 endloop endfacet
+facet normal 0.906 -0.423 0 outer loop vertex 65.9 -116 19 vertex 98.9 -45.3 20.6 vertex 65.9 -116 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 59.5 -113.1 19 vertex 59.5 -113.1 20.6 vertex 92.5 -42.4 20.6 endloop endfacet
+facet normal -0.906 0.423 0 outer loop vertex 59.5 -113.1 19 vertex 92.5 -42.4 20.6 vertex 92.5 -42.4 19 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 65.9 -116 19 vertex 65.9 -116 20.6 vertex 59.5 -113.1 20.6 endloop endfacet
+facet normal -0.423 -0.906 0 outer loop vertex 65.9 -116 19 vertex 59.5 -113.1 20.6 vertex 59.5 -113.1 19 endloop endfacet
+facet normal 0.423 0.906 0 outer loop vertex 98.9 -45.3 19 vertex 92.5 -42.4 19 vertex 92.5 -42.4 20.6 endloop endfacet
+facet normal 0.423 0.906 -0 outer loop vertex 98.9 -45.3 19 vertex 92.5 -42.4 20.6 vertex 98.9 -45.3 20.6 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 62.9 -66.9 -16 vertex 62.9 -62.9 -16 vertex 66.9 -62.9 -16 endloop endfacet
+facet normal 0 0 -1 outer loop vertex 62.9 -66.9 -16 vertex 66.9 -62.9 -16 vertex 66.9 -66.9 -16 endloop endfacet
+facet normal 0 0 1 outer loop vertex 62.9 -66.9 0 vertex 66.9 -66.9 0 vertex 66.9 -62.9 0 endloop endfacet
+facet normal 0 0 1 outer loop vertex 62.9 -66.9 0 vertex 66.9 -62.9 0 vertex 62.9 -62.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex 62.9 -66.9 -16 vertex 66.9 -66.9 -16 vertex 66.9 -66.9 0 endloop endfacet
+facet normal 0 -1 0 outer loop vertex 62.9 -66.9 -16 vertex 66.9 -66.9 0 vertex 62.9 -66.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex 62.9 -62.9 -16 vertex 62.9 -62.9 0 vertex 66.9 -62.9 0 endloop endfacet
+facet normal 0 1 0 outer loop vertex 62.9 -62.9 -16 vertex 66.9 -62.9 0 vertex 66.9 -62.9 -16 endloop endfacet
+facet normal -1 0 0 outer loop vertex 62.9 -66.9 -16 vertex 62.9 -66.9 0 vertex 62.9 -62.9 0 endloop endfacet
+facet normal -1 0 0 outer loop vertex 62.9 -66.9 -16 vertex 62.9 -62.9 0 vertex 62.9 -62.9 -16 endloop endfacet
+facet normal 1 0 0 outer loop vertex 66.9 -66.9 -16 vertex 66.9 -62.9 -16 vertex 66.9 -62.9 0 endloop endfacet
+facet normal 1 0 0 outer loop vertex 66.9 -66.9 -16 vertex 66.9 -62.9 0 vertex 66.9 -66.9 0 endloop endfacet
+endsolid quad
 ```
 
-This is the kind of project that makes ML feel like engineering rather than just experimentation.
-
-Latency, noisy inputs, determinism, evaluation, and the difference between a good backtest and a useful system all become part of the problem.
-
 </details>
+
+### More from the roll
+
+- **[DriveSense](https://github.com/AtharvVatsal?tab=repositories&q=drivesense)**: the perception layer of an autonomous car, trained on BDD100K (about 70K training and 20K validation images) with Cityscapes alongside. The question I care about is what the rest of the system does with a detection.
+- **[LZ-Quant](https://github.com/AtharvVatsal?tab=repositories&q=quant)**: a real-time trading engine, built around the path from data to signal to model to decision to execution. Latency, noisy inputs and determinism matter here, and so does the gap between a good backtest and a useful system.
+- **[YOLOv8 object detection](https://github.com/AtharvVatsal?tab=repositories&q=yolo)**: real-time detection from preprocessing to on-screen boxes, built to understand each step's trade-offs rather than treat the model as a black box.
+- **[Sacred Heart School](https://github.com/AtharvVatsal?tab=repositories&q=sacred)**: a website redesign in Next.js and Sanity CMS, for people who are just trying to find something.
+
+## How I work
+
+<img src="assets/loop-dial.svg" width="100%" alt="A camera mode dial clicks through seven steps: find an interesting problem, understand the constraints, build the smallest useful version, measure it, break it, figure out why, iterate. Then it goes round again.">
+
+I lean towards evidence over vibes, metrics over adjectives and experiments over assumptions. When there's a model involved, "the model said so" is not an evaluation strategy.
 
 <details>
-<summary><strong>👁️ YOLOv8 — real-time object detection</strong></summary>
+<summary><b>Things I keep relearning</b></summary>
+<br>
 
-A hands-on computer-vision project exploring the complete path:
-
-```text
-image
-  ↓
-preprocessing
-  ↓
-inference
-  ↓
-detections
-  ↓
-real-time output
-```
-
-The goal was to understand the pipeline and its trade-offs rather than treat the model as a black box.
+- ML is usually a data problem before it's a model problem. Bad inputs, weak labels and a misread distribution can make a brilliant architecture irrelevant.
+- Shipping changes what "good" means. A model that performs well in isolation is interesting. A system that survives real use is more interesting.
+- Low-level knowledge makes high-level engineering better. Working closer to the machine makes abstractions easier to reason about, and easier to question.
+- People don't experience your code. They experience the thing it makes.
+- Real-world data never arrives looking like a Kaggle dataset.
 
 </details>
 
-<details>
-<summary><strong>🗃️ keeper.raw — Rust</strong></summary>
+## Behind the camera
 
-A Rust project that takes me outside my usual Python/ML environment.
+I've photographed Riviera and graVITas, VIT's cultural and technical fests, and worked on reels, video, podcasts and social content along the way. For graVITas '26 I was the student organiser of the Press & Media committee, a team of 60+ across press, media and broadcasting. We covered about 237 events, published around 300 pieces of content, had 6.7M+ reach over 90 days, and grew Instagram 36% from a base of roughly 9K.
 
-I like projects like this because they force me to think about the machine underneath the abstraction.
+Running that team felt a lot like running a distributed system with people in the loop: ownership, handoffs, latency, and recovering when something fails. It made me a better builder.
 
-Sometimes the fastest way to become better at high-level engineering is to spend some time lower down.
+Photography changed how I build software too. Something can work perfectly and still feel terrible to use, and that gap is what I pay attention to. My photographs are on [atharvvatsal.com](https://atharvvatsal.com).
 
-</details>
+## Toolbox
 
-<details>
-<summary><strong>🧭 A.D.A.P.T. — autonomous drone path tracking</strong></summary>
+**Languages:** Python, C++, C, Rust, Java, JavaScript, SQL, R, MATLAB, Bash<br>
+**ML and data:** TensorFlow, scikit-learn, ONNX Runtime, spaCy, NumPy, Pandas, Matplotlib, Seaborn, Plotly, Power BI<br>
+**Areas:** computer vision, NLP, deep learning, reinforcement learning, image processing, statistics<br>
+**Software:** React, Next.js, Tailwind CSS, Tauri, Sanity CMS, Linux, Git
 
-An autonomous-drone project centred around **adaptive path tracking**.
+## Experience and education
 
-The work sits at an interesting intersection of:
+**ML and Data Science Intern**, Department of Digital Technologies & Governance, Government of Himachal Pradesh. May to July 2025.<br>
+Data cleaning and exploratory analysis, predictive models with scikit-learn, Pandas pipelines, and dashboards in Power BI and Plotly.
 
-`geometry` · `perception` · `control` · `simulation` · `autonomous behaviour`
+**B.Tech in Computer Science and Engineering (AI and ML)**, Vellore Institute of Technology. Final year.<br>
+Coursework includes machine learning, deep learning, computer vision, machine vision, digital image processing, speech and language processing, system design and computer architecture.
 
-A small software decision here can have a very visible consequence.
+## What I'm looking for
 
-</details>
+Roles in ML engineering, computer vision, ML systems, data science and applied research, on a team that cares about the whole loop: understand, build, measure, learn, improve. The best way to reach me is through [atharvvatsal.com](https://atharvvatsal.com).
 
-<details>
+*Not everything here is polished. Some repositories are finished projects, some are experiments, and some are what was left after I tried to understand something properly. I'd rather show what I was curious enough to build.*
 
-<summary><strong>🏫 Sacred Heart School — web redesign</strong></summary>
-
-A school website redesign built using **Next.js + Sanity CMS**.
-
-A reminder that engineering isn't only models and algorithms.
-
-Content architecture, maintainability, responsive interfaces, and information hierarchy matter just as much when the person on the other side is just trying to find something.
-
-</details>
-
----
-
-# The slightly weird part of my profile
-
-## Organizer | Press & Media | graVITas'26
-
-Alongside all the ML work, I served as **Head of the Press & Media Committee for Gravitas '26 at VIT**.
-
-That involved photography, videography, social media, podcasts, event coverage, editing, publishing, and coordinating a large student media operation.
-
-Some numbers:
-
-| | |
-|---|---:|
-| Events covered | **~237** |
-| Pieces of content | **~300** |
-| Reach across 90 days | **6.7M+** |
-| Instagram growth | **36%** from ~9K baseline |
-
-The more interesting part, though, was the operational side.
-
-Hundreds of assets moving through photographers, videographers, editors, approvals, branding, publishing, and deadlines starts to feel a lot like a **distributed system with humans in the loop**.
-
-Different vocabulary.
-
-Same problems:
-
-`ownership` · `latency` · `handoffs` · `failure recovery` · `information flow`
-
-That experience made me a better builder.
-
----
-
-# And yes, I take photographs
-
-Photography isn't something I put on a résumé because it sounds interesting.
-
-I've worked as a photographer for **Rivera** and **Gravitas**, covered events, worked on reels and video, contributed to podcasts and social content, and spent a lot of time thinking about:
-
-`light` · `composition` · `timing` · `motion` · `colour` · `story`
-
-It also affects the way I build software.
-
-> **Something can work perfectly and still feel terrible to use.**
-
-I'm interested in the gap between those two things.
-
----
-
-# Toolbox
-
-### Languages
-
-`Python` · `Java` · `C` · `C++` · `Rust` · `JavaScript`
-· `SQL` · `R` · `MATLAB` · `Bash`
-
-### AI / ML
-
-`TensorFlow` · `Scikit-learn` · `NumPy` · `Pandas`
-· `Matplotlib` · `Seaborn`
-
-### Areas
-
-`Machine Learning` · `Deep Learning` · `Computer Vision` · `NLP`
-· `Data Analysis` · `Statistics` · `Digital Image Processing`
-· `Machine Vision` · `Reinforcement Learning`
-
-### Software / Web
-
-`React` · `Next.js` · `Tailwind CSS` · `Sanity CMS`
-· `Linux` · `Git` · `System Design`
-
-### Other tools
-
-`Power BI` · `Plotly` · `Cloudinary` · `EmailJS` · `Google Gemini API`
-
----
-
-## GitHub language breakdown
-
-<div align="center">
-  <a href="https://github.com/anuraghazra/github-readme-stats">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=AtharvVatsal&amp;layout=donut&amp;langs_count=8&amp;card_width=420&amp;theme=transparent&amp;hide_border=true&amp;custom_title=Code%20by%20Language" alt="Most used programming languages across my public GitHub repositories" />
-  </a>
-</div>
-
----
-
-# How I work
-
-I usually end up following some variation of this:
-
-```text
-interesting problem
-       ↓
-understand the constraints
-       ↓
-build the smallest useful version
-       ↓
-measure it
-       ↓
-break it
-       ↓
-figure out why
-       ↓
-iterate
-```
-
-I'm biased toward:
-
-**evidence over vibes**  
-**metrics over adjectives**  
-**experiments over assumptions**
-
-And especially when AI is involved:
-
-> **"The model said so" is not an evaluation strategy.**
-
----
-
-# Things I keep learning
-
-<details>
-<summary><strong>ML is often a data problem before it is a model problem.</strong></summary>
-
-Bad inputs, weak labels, poor evaluation, and misunderstanding the data distribution can make a brilliant architecture almost irrelevant.
-
-</details>
-
-<details>
-<summary><strong>Shipping changes what "good" means.</strong></summary>
-
-A model that performs well in isolation is interesting.
-
-A system that survives real usage is much more interesting.
-
-</details>
-
-<details>
-<summary><strong>Low-level knowledge makes high-level engineering better.</strong></summary>
-
-Working closer to the system makes abstractions easier to reason about and easier to question.
-
-</details>
-
-<details>
-<summary><strong>Design is part of engineering.</strong></summary>
-
-People don't experience your code.
-
-They experience the thing your code creates.
-
-</details>
-
----
-
-# Experience
-
-### Department of Digital Technologies & Governance  
-**Government of Himachal Pradesh · ML / Data Science Intern · May 2025 – Jul 2025**
-
-Worked on ML and data-science initiatives involving:
-
-- data cleaning and exploratory analysis
-- predictive modelling with Python / Scikit-learn
-- Pandas-based data processing
-- dashboards and analytical visualizations with Power BI and Plotly
-
-One of the best lessons from this experience:
-
-> Real-world data almost never arrives looking like a Kaggle dataset.
-
----
-
-# Academic background
-
-**B.Tech — Computer Science & Engineering, specialization in AI/ML**  
-**Vellore Institute of Technology, Vellore**
-
-Relevant coursework includes:
-
-`Data Structures & Algorithms` · `Machine Learning` · `Deep Learning`
-· `Computer Vision` · `Computer Organization & Architecture`
-· `Digital Image Processing` · `Machine Vision` · `System Design`
-· `Computational Mathematics` · `Speech & Language Processing`
-
----
-
-# What I'm looking for
-
-I'm most interested in roles and projects around:
-
-`AI/ML Engineering` · `Computer Vision` · `Data Science`
-· `ML Systems` · `Intelligent Products` · `Autonomous Systems`
-· `Developer Tooling` · `Applied Research`
-
-The strongest fit for me is usually a team where people care about the entire loop:
-
-```text
-understand → build → measure → learn → improve
-```
-
----
-
-# A small note about this GitHub
-
-Not every repository here is meant to be polished.
-
-Some are finished projects.
-
-Some are experiments.
-
-Some started as a good idea and ended as a very good lesson.
-
-Some exist because I wanted to understand something and refused to leave it as a vague concept in my head.
-
-That's intentional.
-
-I'd rather have a GitHub that shows **what I was curious enough to build** than one that looks perfectly curated.
-
----
-
-## Currently building / thinking about
-
-```text
-┌───────────────────────────────────────────────────────────┐
-│                                                           │
-│  → applied AI / ML systems                                │
-│  → reliable AI-assisted engineering workflows             │
-│  → computer-vision experiments                            │
-│  → stronger systems + data engineering fundamentals       │
-│  → final-year B.Tech project                              │
-│  → making atharvvatsal.com better                         │
-│                                                           │
-└───────────────────────────────────────────────────────────┘
-```
-
----
-
-<div align="center">
-
-### build something interesting.
-
-<sub>
-AI/ML · systems · data · computer vision · software · photography
-</sub>
-
-<br><br>
-
-[**atharvvatsal.com**](https://atharvvatsal.com)
-
-</div>
+<a href="https://atharvvatsal.com"><img src="assets/end-of-roll.svg" width="100%" alt="End of roll. atharvvatsal.com"></a>
