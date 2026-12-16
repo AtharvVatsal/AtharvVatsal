@@ -1,0 +1,42 @@
+name: Refresh README graphics
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"          # every Monday, 04:23 UTC
+  workflow_dispatch:              # Actions tab > Refresh README graphics > Run workflow
+  push:
+    branches: [main, master]
+    paths:
+      - "assets/photos/**"
+      - "scripts/readme_graphics.py"
+      - ".github/workflows/readme-graphics.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Draw languages and photos
+        run: python scripts/readme_graphics.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LANG_TOKEN: ${{ secrets.LANG_TOKEN }}   # optional: a token that can read your private repos
+          GH_USER: ${{ github.repository_owner }}
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md assets
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Refresh README graphics"
+            git push
+          fi

@@ -42,9 +42,9 @@ Getting a language model to produce an output wasn't the interesting part. The r
 
 </details>
 
-<a href="https://github.com/AtharvVatsal?tab=repositories&q=adapt"><img src="assets/strip-adapt.svg" width="100%" alt="A.D.A.P.T. on three film frames. A flood map with stranded points goes in. The planner draws a route through every point. When part of the route is blocked, it replans around the obstacle and the drone follows the new path."></a>
+<a href="https://github.com/AtharvVatsal/A.D.A.P.T."><img src="assets/strip-adapt.svg" width="100%" alt="A.D.A.P.T. on three film frames. A flood map with stranded points goes in. The planner draws a route through every point. When part of the route is blocked, it replans around the obstacle and the drone follows the new path."></a>
 
-**[A.D.A.P.T.](https://github.com/AtharvVatsal?tab=repositories&q=adapt)** is an AI-powered drone system for flood relief, built around adaptive path tracking. It combines computer vision, flood prediction and TSP-based routing, and uses D* Lite to replan when the way ahead is blocked.
+**[A.D.A.P.T.](https://github.com/AtharvVatsal/A.D.A.P.T.)** is an AI-powered drone system for flood relief, built around adaptive path tracking. It combines computer vision, flood prediction and TSP-based routing, and uses D* Lite to replan when the way ahead is blocked.
 
 <details>
 <summary><b>Spin a quadcopter</b></summary>
@@ -385,10 +385,10 @@ endsolid quad
 
 ### More from the roll
 
-- **[DriveSense](https://github.com/AtharvVatsal?tab=repositories&q=drivesense)**: the perception layer of an autonomous car, trained on BDD100K (about 70K training and 20K validation images) with Cityscapes alongside. The question I care about is what the rest of the system does with a detection.
-- **[LZ-Quant](https://github.com/AtharvVatsal?tab=repositories&q=quant)**: a real-time trading engine, built around the path from data to signal to model to decision to execution. Latency, noisy inputs and determinism matter here, and so does the gap between a good backtest and a useful system.
+- **[DriveSense](https://github.com/AtharvVatsal/DriveSense)**: the perception layer of an autonomous car, trained on BDD100K (about 70K training and 20K validation images) with Cityscapes alongside. The question I care about is what the rest of the system does with a detection.
+- **[LZ-Quant](https://github.com/AtharvVatsal/lz-quant)**: a real-time trading engine, built around the path from data to signal to model to decision to execution. Latency, noisy inputs and determinism matter here, and so does the gap between a good backtest and a useful system.
 - **[YOLOv8 object detection](https://github.com/AtharvVatsal?tab=repositories&q=yolo)**: real-time detection from preprocessing to on-screen boxes, built to understand each step's trade-offs rather than treat the model as a black box.
-- **[Sacred Heart School](https://github.com/AtharvVatsal?tab=repositories&q=sacred)**: a website redesign in Next.js and Sanity CMS, for people who are just trying to find something.
+- **[Sacred Heart School](https://github.com/AtharvVatsal/SacredHeartWebsite)**: a website redesign in Next.js and Sanity CMS, for people who are just trying to find something.
 
 ## How I work
 
@@ -411,6 +411,7 @@ I lean towards evidence over vibes, metrics over adjectives and experiments over
 ## Behind the camera
 
 <!-- photos:start -->
+<a href="https://atharvvatsal.com"><img src="assets/strip-photos.svg" width="100%" alt="Three of my photographs: a hill town under monsoon cloud, a langur in a tree at golden hour, and a stunt rider in a cloud of tyre smoke."></a>
 <!-- photos:end -->
 
 I've photographed Riviera and graVITas, VIT's cultural and technical fests, and worked on reels, video, podcasts and social content along the way. For graVITas '26 I was the student organiser of the Press & Media committee, a team of 60+ across press, media and broadcasting. We covered about 237 events, published around 300 pieces of content, had 6.7M+ reach over 90 days, and grew Instagram 36% from a base of roughly 9K.
