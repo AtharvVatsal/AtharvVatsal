@@ -2,7 +2,8 @@
 
 I'm Atharv, a final-year Computer Science student at VIT Vellore, specialising in AI and machine learning. I build ML systems for inputs that weren't made for a model: police reports, flood maps, road scenes, a burst of near-identical portraits. I'm also a photographer, which is how I ended up writing software that decides which of my own photos are worth keeping.
 
-[atharvvatsal.com](https://atharvvatsal.com) &nbsp;&nbsp; [All repositories](https://github.com/AtharvVatsal?tab=repositories)
+[atharvvatsal.com](https://atharvvatsal.com) &nbsp;&nbsp; [All repositories](https://github.com/AtharvVatsal?tab=repositories)<br>
+Jump to [selected work](#selected-work), [how I work](#how-i-work), [photographs](#behind-the-camera), [languages](#languages-and-tools) or [what I'm looking for](#what-im-looking-for).
 
 ## Selected work
 
@@ -409,13 +410,22 @@ I lean towards evidence over vibes, metrics over adjectives and experiments over
 
 ## Behind the camera
 
+<!-- photos:start -->
+<!-- photos:end -->
+
 I've photographed Riviera and graVITas, VIT's cultural and technical fests, and worked on reels, video, podcasts and social content along the way. For graVITas '26 I was the student organiser of the Press & Media committee, a team of 60+ across press, media and broadcasting. We covered about 237 events, published around 300 pieces of content, had 6.7M+ reach over 90 days, and grew Instagram 36% from a base of roughly 9K.
 
 Running that team felt a lot like running a distributed system with people in the loop: ownership, handoffs, latency, and recovering when something fails. It made me a better builder.
 
 Photography changed how I build software too. Something can work perfectly and still feel terrible to use, and that gap is what I pay attention to. My photographs are on [atharvvatsal.com](https://atharvvatsal.com).
 
-## Toolbox
+## Languages and tools
+
+<!-- languages:start -->
+<img src="assets/languages.svg" width="100%" alt="Share of code by language across my repositories, waiting for its first update.">
+<!-- languages:end -->
+
+Measured from my public repositories and redrawn every Monday by a GitHub Action in this repo.
 
 **Languages:** Python, C++, C, Rust, Java, JavaScript, SQL, R, MATLAB, Bash<br>
 **ML and data:** TensorFlow, scikit-learn, ONNX Runtime, spaCy, NumPy, Pandas, Matplotlib, Seaborn, Plotly, Power BI<br>

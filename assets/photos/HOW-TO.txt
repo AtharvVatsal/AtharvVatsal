@@ -1,0 +1,8 @@
+Put up to three photographs in this folder (.jpg, .png or .webp). They are used in name order,
+so 01.jpg, 02.jpg, 03.jpg works well. Each is cropped to 3:2 from the centre.
+
+Optional: add alt.txt with one line describing the photos, for screen readers.
+
+After you commit them, the "Refresh README graphics" GitHub Action puts them on a strip of film
+in the Behind the camera section, as frames 10 to 12 of the same roll. Remove the photos and the
+strip disappears again.
