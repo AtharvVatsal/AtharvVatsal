@@ -423,7 +423,7 @@ Photography changed how I build software too. Something can work perfectly and s
 ## Languages and tools
 
 <!-- languages:start -->
-<img src="assets/languages.svg" width="100%" alt="Share of code by language across my repositories, waiting for its first update.">
+<img src="assets/languages.svg" width="100%" alt="Share of code by language across my repositories: TypeScript 43.3%, Python 29.5%, JavaScript 10.7%, Jupyter Notebook 10.3%, Rust 4.1%, CSS 1.6%, Other 0.6%.">
 <!-- languages:end -->
 
 Measured from my public repositories and redrawn every Monday by a GitHub Action in this repo.
